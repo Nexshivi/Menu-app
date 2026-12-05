@@ -1,101 +1,70 @@
 # Bowl & Bloom
 
-A minimal, premium, single-page website for a health-focused cafe serving high-protein bowls, yogurt bowls, oat bowls, toasts and drinks. Every menu item lists its calories, protein and fat next to the price.
+A single-page website for a health-focused cafe serving high-protein bowls, yogurt bowls, oat bowls, toasts and drinks. Every menu item shows its calories, protein and fat next to the price.
 
-Built with plain HTML, CSS and vanilla JavaScript. No frameworks, no build step, no dependencies to install.
+**Live demo:** https://nexshivi.github.io/Menu-app/
 
 ## Features
 
-- **Scroll-driven hero:** a hand-drawn SVG coconut-shell bowl starts half off-screen on the left and sweeps along a circular arc to the right as you scroll. The three headline stats (protein, fat, sugar) pop in one at a time as the bowl passes each point.
-- **Philosophy section:** an infinite right-to-left marquee of ingredients (Olive Oil, Egg, Vegan, Nuts, Seeds, Whole Foods, High Protein), each with a matching line icon. It pauses on hover. Below it, a three-part facts block: Fat Sources, Clean Preparation and Made Fresh.
-- **Tabbed menu:** five centered categories (Yogurt Bowls, Drinks, Toasts, Protein Bowls, Oat Bowls). A soft matcha-green pill slides smoothly behind the active tab, and menu items fade in with a stagger when you switch.
-- **Build Your Bowl form:** a special-requests section with quick-pick chips (high protein boost, nut-free, vegan, etc.) and a free-text field.
-- **Dropdown navigation:** a spoon, knife and butter-knife icon on the right opens an anchored dropdown menu.
-- **Responsive:** works on desktop and mobile. On small screens the menu tabs scroll horizontally and the active tab scrolls into view.
-- **Accessible motion:** all animations respect `prefers-reduced-motion`.
+- **Scroll-driven hero:** a coconut-shell bowl illustration starts half off-screen on the left and sweeps across the page in an arc as you scroll
+- **Animated stats:** protein per bowl, fat per bowl and added sugar appear one at a time as the bowl moves
+- **Ingredient ribbon:** an endless scrolling strip of ingredients (Olive Oil, Egg, Vegan, Nuts, Seeds, Whole Foods, High Protein), each with a matching icon
+- **Philosophy section:** "Fuel Your Best Self" explains how the food is made, with details on fat sources, clean preparation and fresh daily cooking
+- **Tabbed menu:** five categories (Yogurt Bowls, Drinks, Toasts, Protein Bowls, Oat Bowls) with a soft green highlight that slides between tabs
+- **Nutrition on every dish:** calories, protein and fat listed alongside the price, with dietary tags such as Veg and Vegan
+- **Build Your Bowl form:** quick-pick options (high protein boost, low carb swap, nut-free, vegan, extra veggies) and a free-text field for special requests
+- **Dropdown navigation:** a spoon, knife and butter-knife icon opens the site menu
+- **Smooth animations:** scroll reveals and staggered menu items, reduced automatically for users who prefer less motion
+- **Responsive design:** works on phones, tablets and desktops
 
-## Getting started
+## Tech Stack
 
-No installation needed.
+- **HTML5** for structure and semantic markup
+- **CSS3** with custom properties, grid, flexbox, `position: sticky` and CSS masks
+- **Vanilla JavaScript** using `IntersectionObserver` for scroll reveals and a scroll-linked animation for the hero bowl
+- **Inline SVG** for the bowl illustration and all icons, so there are no image files to load
+- No frameworks, libraries or build tools
 
-```bash
-git clone https://github.com/<your-username>/bowl-and-bloom.git
-cd bowl-and-bloom
+## Fonts
+
+All loaded from Google Fonts:
+
+| Font | Used for |
+| --- | --- |
+| Fraunces | Headings and dish names |
+| Jost | Body text |
+| JetBrains Mono | Prices, nutrition values, labels and buttons |
+
+## Color Palette
+
+| Name | Role |
+| --- | --- |
+| Warm cream (`--cream`) | Page background |
+| Cocoa brown (`--cocoa-deep`) | Headings, dark sections and the bowl |
+| Matcha green (`--matcha-deep`, `--matcha-soft`) | Primary accent and the menu tab highlight |
+| Lavender (`--lavender-deep`) | Secondary accent |
+
+## Project Structure
+
 ```
-
-Then open `bowl-and-bloom.html` in any modern browser.
-
-To serve it locally instead:
-
-```bash
-python3 -m http.server 8000
-# visit http://localhost:8000/bowl-and-bloom.html
-```
-
-## Project structure
-
-```
-bowl-and-bloom/
-├── bowl-and-bloom.html   # The entire site: markup, styles and scripts
+Menu-app/
+├── index.html    # the whole site: markup, styles and scripts
 └── README.md
 ```
 
-Everything lives in one file on purpose, which keeps it portable and easy to host anywhere.
+The site is a single self-contained file, which keeps it easy to host anywhere.
 
 ## Customizing
 
-### Colors
+- **Colors:** edit the CSS variables at the top of the stylesheet.
+- **Fonts:** change the Google Fonts link in the `<head>` and the `font-family` values in the CSS.
+- **Menu items:** copy an existing `menu-item` block inside a `menu-grid` and edit the name, description, macros and price.
+- **New menu category:** add a `tab` button in the `.tabs` block and a matching `menu-panel` with the same name. The sliding highlight picks it up automatically.
+- **Hero scroll length:** change the height of `.hero-scroll` to make the bowl's journey slower or faster.
+- **Stat timing:** the points where the three hero stats appear are set in `swipeThresholds` in the script.
 
-The palette is defined as CSS variables at the top of the stylesheet:
+## Notes
 
-| Variable | Role |
-| --- | --- |
-| `--cream` | Page background (warm cream) |
-| `--cocoa` / `--cocoa-deep` | Coconut-shell brown, dark sections and headings |
-| `--matcha` / `--matcha-deep` / `--matcha-soft` | Primary green accent and the menu pill |
-| `--lavender` / `--lavender-deep` | Secondary accent |
-
-### Fonts
-
-Loaded from Google Fonts: **Fraunces** (headings), **Jost** (body) and **JetBrains Mono** (labels, prices and macros).
-
-### Menu items
-
-Each item follows the same structure. Copy one inside the relevant `menu-grid` and edit the text:
-
-```html
-<div class="menu-item">
-  <div>
-    <div class="m-name">Item Name<span class="tag">Veg</span></div>
-    <div class="m-desc">Short description of ingredients</div>
-    <div class="m-macro mono">320 kcal · 24g protein · 8g fat</div>
-  </div>
-  <div class="m-right"><div class="m-price">₹250</div></div>
-</div>
-```
-
-To add a new category, add a `<button class="tab" data-panel="name">` in the `.tabs` block and a matching `<div class="menu-panel" id="panel-name">`. The sliding pill picks it up automatically.
-
-### Hero scroll speed
-
-The hero height (`.hero-scroll`, currently `230vh`) controls how long the bowl takes to travel across. Make it taller for a slower sweep, shorter for a faster one. The stat pop-in points are set in the `swipeThresholds` object in the script.
-
-## Placeholder content to replace
-
-All content is sample data for a fictional cafe. Before going live, update:
-
-- Cafe address, opening hours, phone number and email in the footer
-- Menu items, prices and nutrition values (calories, protein, fat)
-- The facts and copy in the Philosophy section
-
-## Known limitations
-
-- **The request form is front-end only.** Submitting it shows a confirmation message but does not send the data anywhere. To make it functional, connect it to a form service (Formspree, Netlify Forms, Google Forms) or your own backend.
-- Fonts are loaded from Google Fonts, so first load needs an internet connection.
-- The bowl graphic is an original SVG illustration, so there are no image assets to license.
-
-## Tech stack
-
-- HTML5
-- CSS3 (custom properties, grid, flexbox, `position: sticky`, CSS masks)
-- Vanilla JavaScript (IntersectionObserver, scroll-linked animation)
+- The cafe details, menu items, prices and nutrition values are sample content. Replace them with your own.
+- The Build Your Bowl form shows a confirmation message but doesn't send data anywhere. Connect it to a form service such as Formspree or Netlify Forms to receive requests.
+- Fonts load from Google Fonts, so the first visit needs an internet connection.
