@@ -32,13 +32,6 @@ python3 -m http.server 8000
 # visit http://localhost:8000/bowl-and-bloom.html
 ```
 
-## Deploy with GitHub Pages
-
-1. Rename `bowl-and-bloom.html` to `index.html` so it loads at the site root.
-2. Push to GitHub.
-3. Go to **Settings → Pages**, choose your branch and the `/ (root)` folder, and save.
-4. Your site will be live at `https://<your-username>.github.io/bowl-and-bloom/`.
-
 ## Project structure
 
 ```
